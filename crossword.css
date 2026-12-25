@@ -1,0 +1,68 @@
+main.cross { max-width: 900px; padding-bottom: 0; }
+.solve { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.bar { display: flex; justify-content: center; align-items: center; gap: .5rem; }
+#time { min-width: 3.5rem; font-variant-numeric: tabular-nums; }
+
+#cross {
+  --cell: 38px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2px;
+  width: min(100%, var(--cols) * var(--cell));
+  padding: 6px;
+  border-radius: 10px;
+  background: #34584a;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Size the squares so the whole grid fits above the keyboard when there's room */
+@supports (height: 1dvh) { #cross { --cell: clamp(26px, (100dvh - 404px) / var(--rows), 42px); } }
+#cross div { aspect-ratio: 1; min-width: 0; }
+.sq {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 12%;
+  border-radius: 2px;
+  background: #fffdf6;
+  color: var(--ink);
+  font-size: calc(var(--cell) * .52);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  scroll-margin: 1rem 0 16rem;
+}
+.sq::before { content: attr(data-num); position: absolute; top: 1px; left: 2px; font-size: max(8px, calc(var(--cell) * .26)); font-weight: 600; }
+/* The three states differ in lightness, not just color */
+.sq.in-word { background: #ffdf8a; }
+.sq.here { background: #14384f; color: #fff; }
+.sq.revealed { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.sq.wrong::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 46%, #d0021b 46% 54%, transparent 54%); }
+
+#dock { width: 100%; max-width: 500px; padding: .4rem 0; background: var(--page); }
+.cross .keys button { height: 44px; }
+#cluebar { display: flex; align-items: stretch; margin-bottom: .4rem; border-radius: 6px; background: #ffdf8a; }
+#cluebar p { flex: 1; min-height: 2.9em; display: flex; justify-content: center; align-items: center; font-weight: 600; line-height: 1.3; }
+#cluebar button { border: 0; background: none; font-size: 1.6rem; line-height: 1; }
+
+.clues { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: .5rem 0 1.5rem; }
+.clues h2 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.clues ol { list-style: none; margin: 0; padding: 0; }
+.clues li button { display: flex; gap: .5rem; width: 100%; padding: .3rem .4rem; border: 0; background: none; text-align: left; line-height: 1.3; }
+.clues li b { min-width: 1.3rem; text-align: right; }
+.clues .full { opacity: .6; }
+.clues [aria-pressed=true] { background: #ffdf8a; opacity: 1; }
+
+.word-row { display: grid; grid-template-columns: 2fr 3fr; gap: .4rem; }
+#c-add { margin: .5rem 0 1rem; }
+dialog ul { margin: 0 0 .75rem; padding-left: 1.2rem; }
+
+@media (max-width: 799px) {
+  #dock { position: sticky; bottom: 0; z-index: 1; }
+}
+@media (min-width: 1000px) {
+  main.cross { flex-direction: row; align-items: flex-start; gap: 2rem; }
+  .solve { flex: 0 0 500px; }
+  .clues { grid-template-columns: 1fr; padding-top: .75rem; }
+}
