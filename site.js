@@ -6,6 +6,7 @@ const GAMES = [
   { name: 'Boggle', page: 'boggle.html' },
   { name: 'Wheel of Fortune', page: 'wheel.html' },
   { name: 'Crossword', page: 'crossword.html' },
+  { name: 'Movie Trivia', page: 'trivia.html' },
 ];
 
 const $ = id => document.getElementById(id);
