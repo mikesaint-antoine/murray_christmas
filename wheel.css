@@ -1,0 +1,58 @@
+main.wof { max-width: 760px; }
+#table { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+button:disabled { opacity: .45; cursor: default; }
+
+#setup { width: 100%; max-width: 340px; margin-top: 1.5rem; }
+#skipped { margin-bottom: 1.25rem; font-weight: 600; }
+#skipped:empty { display: none; }
+#setup fieldset { display: flex; gap: 1.5rem; margin: 0 0 1rem; padding: 0; border: 0; }
+#setup legend { margin-bottom: .4rem; font-weight: 600; }
+#setup fieldset label { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: 1.2rem; }
+#setup input[type=radio] { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); }
+
+#players { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.player { padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.player b { margin-right: .4rem; }
+.player.active { background: #14384f; border-color: #14384f; color: #fff; }
+
+#category { font-weight: 600; }
+.puzzle { width: 100%; max-width: 560px; padding: 8px; border-radius: 10px; background: #34584a; display: grid; gap: 4px; }
+.puzzle div { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 44px) / 12); justify-content: center; gap: 4px; }
+.puzzle span { height: clamp(28px, 5.5vh, 46px); }
+.cell { display: flex; justify-content: center; align-items: center; border-radius: 3px; background: #fffdf6; color: var(--ink); font-size: min(clamp(1.1rem, 3.4vh, 1.7rem), 5.4vw); font-weight: 700; line-height: 1; }
+.cell.new { animation: pop 1.2s; }
+@keyframes pop { from { background: #ffd24a; } 60% { background: #ffd24a; } }
+#solve-board { margin-bottom: 1rem; }
+#solve-board span { height: 26px; }
+#solve-board .cell { font-size: 1rem; }
+
+#message { min-height: 1.5em; }
+#next, #actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+#lower { width: 100%; display: flex; justify-content: center; align-items: center; gap: 2rem; }
+#spinner { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+#wheel-wrap { position: relative; width: 340px; max-width: 100%; }
+@supports (height: 1dvh) { #wheel-wrap { width: clamp(150px, 100dvh - 348px - var(--shared, 0px) - var(--rows, 3) * (5.5vh + 4px), 340px); } }
+#wheel { display: block; width: 100%; border-radius: 50%; }
+#wheel text { font-weight: 700; text-anchor: end; dominant-baseline: central; }
+#wheel .amount { font-size: 11px; }
+#wheel .special { font-size: 8.3px; }
+#pointer { position: absolute; top: -10px; left: 50%; margin-left: -11px; border: 11px solid transparent; border-top: 20px solid var(--ink); border-bottom: 0; filter: drop-shadow(0 0 1px #fff); }
+
+#picker { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+#letters { display: grid; grid-template-columns: repeat(6, 44px); gap: 6px; }
+#letters button { height: 44px; padding: 0; font-weight: 700; }
+#letters .used { background: var(--key); text-decoration: line-through; }
+#called { color: var(--muted); font-size: .9rem; }
+
+/* On phones the letters take the wheel's place when it's time to pick one */
+@media (max-width: 799px) {
+  [data-phase=turn] #picker, [data-phase=pick] #spinner { display: none; }
+  #letters { grid-template-columns: repeat(7, 42px); }
+  #actions button { padding-inline: .6rem; }
+  .shared { --shared: 36px; }
+}
+@media (max-width: 350px) { #letters { grid-template-columns: repeat(7, 38px); } #actions button { padding-inline: .4rem; font-size: .85rem; } }
+@media (prefers-reduced-motion: reduce) { .cell.new { animation: none; background: #ffd24a; } }
+
+dialog ul { margin: 0 0 .75rem; padding-left: 1.2rem; }
+@media (max-height: 600px) { main.wof { padding-top: 1.25rem; } #table, #spinner { gap: .15rem; } #pointer { top: -6px; } }

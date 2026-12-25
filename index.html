@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murray Christmas</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script>
+// Wordle used to be on this page: pass along challenge links that were already sent.
+if (location.hash.startsWith('#c=')) location.replace('wordle.html' + location.hash);
+</script>
+</head>
+<body data-page="index.html">
+<nav id="side" aria-label="Games"></nav>
+<div id="shade"></div>
+<div id="page">
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <div class="title">
+    <button type="button" id="menu-btn" aria-controls="side" aria-expanded="false">☰ Games</button>
+    <h1>Murray Christmas</h1>
+  </div>
+</header>
+
+<main class="home">
+  <div class="card">
+    <img src="favicon.svg" alt="" width="88" height="88">
+    <p>To: Mom, Dad, and Mary</p>
+    <p class="greeting">Merry Christmas!</p>
+    <p>From: Alex, Nina, Mike, and Claude</p>
+  </div>
+  <h2>Pick a game</h2>
+  <div id="games"></div>
+</main>
+</div>
+
+<script src="site.js"></script>
+<script>
+$('games').append(...GAMES.map(gameLink));
+</script>
+<script src="snow.js"></script>
+</body>
+</html>

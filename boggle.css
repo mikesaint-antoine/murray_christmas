@@ -1,0 +1,75 @@
+main.hunt { max-width: 780px; gap: .75rem; }
+.play, .words { width: 100%; }
+.play { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.scorebar { display: flex; justify-content: space-between; width: 100%; max-width: 340px; color: var(--muted); }
+.scorebar b { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+#time.low { padding: 0 .4rem; border-radius: 4px; background: var(--accent); color: #fff; }
+
+.grid-wrap { position: relative; width: 340px; max-width: 100%; }
+@supports (height: 1dvh) { .grid-wrap { width: clamp(220px, 100dvh - 325px, 380px); } }
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #34584a;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.die {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background: #fffdf6;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+/* Dark tile on light: readable by brightness alone, whatever colors you can see */
+.die.on { background: #14384f; color: #fff; }
+.die.last { border-color: #ffd24a; }
+#start-btn { position: absolute; inset: 0; margin: auto; width: 9rem; height: 3.5rem; font-size: 1.3rem; }
+
+#current { min-height: 1.4em; font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .08em; overflow-wrap: anywhere; }
+#controls, .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.actions { justify-content: flex-start; margin: .75rem 0 1.25rem; }
+#controls button { min-height: 42px; }
+
+.words h2 { margin: 0 0 .25rem; }
+.words p { text-align: left; }
+.words .note { margin: 0 0 .5rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.chips li { font-weight: 600; }
+.chips li:not(:has(button)) { padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.chips button { padding: .25rem .6rem; }
+.chips button.mine { background: #14384f; border-color: #14384f; color: #fff; font-weight: 700; }
+.chips button[aria-pressed=true] { outline: 3px solid #d99a00; outline-offset: 1px; }
+
+.hunt-over .grid-wrap { width: 240px; }
+.hunt-over .die { font-size: 1.4rem; }
+.hunt-over #grid { cursor: default; touch-action: auto; }
+
+@media (min-width: 700px) {
+  main.hunt { flex-direction: row; align-items: flex-start; gap: 2rem; padding-top: 2rem; }
+  .play { flex: 0 0 340px; position: sticky; top: 1rem; }
+  .grid-wrap, .hunt-over .grid-wrap { width: 340px; }
+  .hunt-over .die { font-size: 1.8rem; }
+}
+/* On phones, keep the board in view while looking through the word list */
+@media (max-width: 699px) {
+  .hunt-over .play { position: sticky; top: 0; padding: .25rem 0; background: var(--page); }
+  .hunt-over .grid-wrap { width: min(200px, 34vh); }
+  .hunt-over :is(#banner, .scorebar) { display: none; }
+}
+
+dialog ul:not(.legend) { margin: 0 0 .75rem; padding-left: 1.2rem; }
+dialog table { width: 100%; margin-bottom: .75rem; border-collapse: collapse; text-align: center; }
+dialog th { text-align: left; }
+dialog :is(th, td) { padding: .3rem; border-bottom: 1px solid var(--line); }
